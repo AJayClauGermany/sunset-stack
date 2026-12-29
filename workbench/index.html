@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Island workbench</title>
+	<style>
+		:root { --paper: #f1f5f6; --raised: #fff; --ink: #12242c; --muted: #4f6873; --rule: #c3d0d5; --ember: #b93c0b; --sun: #f2ad00; }
+		body { font-family: system-ui, sans-serif; background: var(--paper); color: var(--ink); margin: 2rem; }
+	</style>
+</head>
+<body>
+	<h1>Island workbench</h1>
+	<p>Run <code>npm run dev</code> alongside this page. Search data and the package check come from it.</p>
+	<p><button id="open">Open search</button></p>
+	<div id="audit"></div>
+	<script type="module">
+		import { mount as mountSearch } from '/islands/search/index.js';
+		import { mount as mountAudit } from '/islands/audit/index.js';
+		const search = mountSearch(document.body, { navigate: url => console.log('navigate', url) });
+		document.getElementById('open').addEventListener('click', () => search.open());
+		mountAudit(document.getElementById('audit'), {});
+	</script>
+</body>
+</html>

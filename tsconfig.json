@@ -1,0 +1,11 @@
+{
+	"extends": "@tsconfig/svelte/tsconfig.json",
+	"include": ["islands/**/*"],
+	"compilerOptions": {
+		"target": "es2019",
+		"lib": ["es2020", "dom", "dom.iterable"],
+		"strict": true,
+		"noEmit": true,
+		"types": []
+	}
+}

@@ -1,0 +1,49 @@
+{
+  "name": "sunset-stack",
+  "description": "The Sunset Almanac: a directory of retired developer tools, built entirely from retired developer tools.",
+  "version": "1.0.0",
+  "private": true,
+  "license": "LGPL-2.1-only",
+  "engines": {
+    "node": ">=14.19 <17"
+  },
+  "scripts": {
+    "dev": "run-s build:search dev:watch",
+    "dev:watch": "run-p dev:site dev:islands",
+    "dev:site": "sapper dev",
+    "dev:islands": "snowpack build --watch",
+    "workbench": "WORKBENCH=1 snowpack dev",
+    "build": "run-p build:search build:islands && sapper build",
+    "build:search": "node scripts/build-search.js",
+    "build:islands": "rm -rf static/islands && NODE_ENV=production snowpack build",
+    "start": "node __sapper__/build",
+    "check": "tsc",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "compression": "1.7.4",
+    "gray-matter": "4.0.3",
+    "marked": "4.0.17",
+    "polka": "0.5.2",
+    "sirv": "2.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.23.1",
+    "@rollup/plugin-commonjs": "22.0.1",
+    "@rollup/plugin-node-resolve": "13.3.0",
+    "@rollup/plugin-replace": "4.0.0",
+    "@snowpack/plugin-svelte": "3.7.0",
+    "@tsconfig/svelte": "3.0.0",
+    "npm-run-all": "4.1.5",
+    "rollup": "2.75.7",
+    "rollup-plugin-svelte": "7.1.0",
+    "rollup-plugin-terser": "7.0.2",
+    "sapper": "0.29.3",
+    "snowpack": "3.8.8",
+    "svelte": "3.48.0",
+    "svelte-preprocess": "4.10.7",
+    "svelte-windicss-preprocess": "4.2.8",
+    "typescript": "4.7.4",
+    "windicss": "3.5.6"
+  }
+}

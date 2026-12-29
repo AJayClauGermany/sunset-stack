@@ -40,9 +40,10 @@
 
 	<aside>
 		<dl class="facts">
+			<div><dt>Status</dt><dd>{tool.status}</dd></div>
 			<div><dt>First published</dt><dd>{formatDate(tool.firstRelease)}</dd></div>
 			<div><dt>Last release</dt><dd>{tool.lastVersion}, {formatDate(tool.lastRelease)}</dd></div>
-			<div><dt>Sunset notice</dt><dd>{formatDate(tool.sunset)}</dd></div>
+			<div><dt>Notice given</dt><dd>{formatDate(tool.sunset)}</dd></div>
 			<div><dt>Daylight</dt><dd>{lifespan(tool.firstRelease, tool.sunset)}</dd></div>
 		</dl>
 		<blockquote class="mt-6">

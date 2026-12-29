@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 test('the example lists retired packages with somewhere to go', async ({ page }) => {
 	await page.goto('/audit');
 	await page.click('text=Try an example');
-	await expect(page.locator('#audit-result')).toHaveText('6 of 8 packages are retired');
+	await expect(page.locator('#audit-result')).toHaveText('6 of 8 packages have named successors');
 	const sass = page.locator('section li', { hasText: 'node-sass' });
 	await expect(sass).toContainText('Move to Dart Sass');
 	await sass.locator('text=More on Node Sass').click();
@@ -25,7 +25,7 @@ test('a chosen file is checked straight away', async ({ page }) => {
 		mimeType: 'application/json',
 		buffer: Buffer.from(JSON.stringify({ devDependencies: { '@snowpack/plugin-svelte': '3.7.0' } }))
 	});
-	await expect(page.locator('#audit-result')).toHaveText('1 of 1 packages is retired');
+	await expect(page.locator('#audit-result')).toHaveText('1 of 1 packages has named successors');
 });
 
 test('bad input gets a message, not a crash', async ({ page }) => {

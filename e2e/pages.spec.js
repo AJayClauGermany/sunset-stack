@@ -51,8 +51,8 @@ test('links navigate without reloading the document', async ({ page }) => {
 	await page.click('ol >> text=Windi CSS');
 	await expect(page.locator('h1')).toHaveText('Windi CSS');
 	await expect(page).toHaveURL(/\/tools\/windi-css$/);
-	await page.click('text=Later: Stork');
-	await expect(page.locator('h1')).toHaveText('Stork');
+	await page.click('text=Earlier: Netlify CMS');
+	await expect(page.locator('h1')).toHaveText('Netlify CMS');
 	await page.goBack();
 	await expect(page.locator('h1')).toHaveText('Windi CSS');
 	expect(await page.evaluate(() => window.sameDocument)).toBe(true);
@@ -65,6 +65,20 @@ test('a tool page states the facts and the successors', async ({ page }) => {
 	await expect(page.locator('blockquote')).toContainText('no longer actively maintained');
 	const successors = page.locator('section', { hasText: 'Named successors' }).locator('a');
 	await expect(successors).toHaveText(['Vite', 'esbuild', 'Parcel']);
+});
+
+test('dates and lifespans follow the calendar', async ({ page }) => {
+	// 2 years, 10 months and 25 days: whole months only, never rounded up.
+	await page.goto('/tools/sapper');
+	await expect(page.locator('dl')).toContainText('11 Dec 2017');
+	await expect(page.locator('dl')).toContainText('2 yr 10 mo');
+});
+
+test('maintenance mode is not called retirement', async ({ page }) => {
+	await page.goto('/tools/moment');
+	await expect(page.locator('dl')).toContainText('Maintenance mode');
+	await page.goto('/tools/snowpack');
+	await expect(page.locator('dl')).toContainText('Retired');
 });
 
 test('successors group the tools they replace', async ({ page }) => {

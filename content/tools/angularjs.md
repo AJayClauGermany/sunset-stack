@@ -1,8 +1,10 @@
 ---
 name: AngularJS
 category: Frameworks
+status: Retired
 summary: The original Angular, with two-way binding and dependency injection.
 packages: [angular, angular-route, angular-animate, angular-resource, angular-sanitize]
+registry: npm
 firstRelease: "2012-03-28"
 lastRelease: "2022-04-07"
 lastVersion: 1.8.3

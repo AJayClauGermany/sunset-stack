@@ -75,7 +75,7 @@
 	<section class="mt-6" aria-labelledby="audit-result" aria-live="polite">
 		<h2 id="audit-result" class="text-2xl font-bold mb-4">
 			{#if report.flagged.length}
-				{report.flagged.length} of {report.checked} packages {report.flagged.length === 1 ? 'is' : 'are'} retired
+				{report.flagged.length} of {report.checked} packages {report.flagged.length === 1 ? 'has' : 'have'} named successors
 			{:else if report.checked}
 				None of these {report.checked} packages are in the almanac
 			{:else}

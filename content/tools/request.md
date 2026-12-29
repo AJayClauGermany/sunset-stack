@@ -1,8 +1,10 @@
 ---
 name: Request
 category: HTTP
+status: Retired
 summary: Simplified HTTP client for Node.js with a callback API.
 packages: [request, request-promise, request-promise-native]
+registry: npm
 firstRelease: "2011-01-22"
 lastRelease: "2020-02-11"
 lastVersion: 2.88.2

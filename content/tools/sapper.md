@@ -1,8 +1,10 @@
 ---
 name: Sapper
 category: Frameworks
+status: Retired
 summary: Application framework for Svelte with file-based routing and server rendering.
 packages: [sapper]
+registry: npm
 firstRelease: "2017-12-11"
 lastRelease: "2021-09-30"
 lastVersion: 0.29.3

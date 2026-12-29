@@ -1,8 +1,10 @@
 ---
 name: Node Sass
 category: Styling
+status: Retired
 summary: Node.js bindings to LibSass, the C++ implementation of Sass.
 packages: [node-sass]
+registry: npm
 firstRelease: "2012-06-12"
 lastRelease: "2023-05-20"
 lastVersion: 9.0.0

@@ -1,3 +1,4 @@
+import moment from 'moment';
 import { content } from '../../server/content.js';
 import { escapeXml, origin, xml } from '../../server/respond.js';
 
@@ -9,7 +10,7 @@ export function get(req, res) {
 			<link>${escapeXml(`${base}/guides/${guide.slug}`)}</link>
 			<guid>${escapeXml(`${base}/guides/${guide.slug}`)}</guid>
 			<description>${escapeXml(guide.summary)}</description>
-			<pubDate>${new Date(guide.date).toUTCString()}</pubDate>
+			<pubDate>${moment.utc(guide.date).format('ddd, DD MMM YYYY HH:mm:ss [GMT]')}</pubDate>
 		</item>`).join('');
 
 	xml(res, `<?xml version="1.0" encoding="UTF-8"?>

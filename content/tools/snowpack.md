@@ -1,8 +1,10 @@
 ---
 name: Snowpack
 category: Build tools
+status: Retired
 summary: Frontend build tool that served native ES modules unbundled during development.
 packages: [snowpack, "@snowpack/*"]
+registry: npm
 firstRelease: "2019-11-09"
 lastRelease: "2021-08-26"
 lastVersion: 3.8.8

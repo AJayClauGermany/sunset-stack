@@ -40,6 +40,7 @@
 				<div class="md:col-span-3">
 					<h2 class="text-xl font-bold"><a rel="prefetch" class="hover:text-ember" href="tools/{tool.slug}">{tool.name}</a></h2>
 					<p class="data text-muted">{formatDate(tool.sunset)}</p>
+					{#if tool.status !== 'Retired'}<p class="text-sm text-muted">{tool.status}</p>{/if}
 				</div>
 				<p class="md:col-span-5 max-w-prose">{tool.summary}</p>
 				<div class="md:col-span-4"><SuccessorLinks successors={tool.successors} /></div>

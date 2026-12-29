@@ -21,7 +21,7 @@
 	</main>
 	<footer class="border-t border-rule">
 		<div class="page py-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted">
-			<p class="mr-auto">Edition of June 2023. Built with Snowpack, Sapper, Windi CSS and Stork.</p>
+			<p class="mr-auto">Edition of June 2023. Built with the tools it lists.</p>
 			<a class="link" href="guides/how-this-site-is-built">How it is built</a>
 			<a class="link" rel="external" href="guides/rss.xml">RSS</a>
 		</div>

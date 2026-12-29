@@ -1,34 +1,200 @@
 {
-  "vite": { "name": "Vite", "url": "https://vitejs.dev/", "package": "vite" },
-  "esbuild": { "name": "esbuild", "url": "https://esbuild.github.io/", "package": "esbuild" },
-  "parcel": { "name": "Parcel", "url": "https://parceljs.org/", "package": "parcel" },
-  "webpack": { "name": "webpack", "url": "https://webpack.js.org/", "package": "webpack" },
-  "sveltekit": { "name": "SvelteKit", "url": "https://kit.svelte.dev/", "package": "@sveltejs/kit" },
-  "unocss": { "name": "UnoCSS", "url": "https://github.com/unocss/unocss", "package": "unocss" },
-  "tailwind": { "name": "Tailwind CSS", "url": "https://tailwindcss.com/", "package": "tailwindcss" },
-  "pagefind": { "name": "Pagefind", "url": "https://pagefind.app/", "package": "pagefind" },
-  "tinysearch": { "name": "Tinysearch", "url": "https://github.com/tinysearch/tinysearch" },
-  "lunr": { "name": "Lunr", "url": "https://lunrjs.com/", "package": "lunr" },
-  "fuse": { "name": "Fuse.js", "url": "https://fusejs.io/", "package": "fuse.js" },
-  "minisearch": { "name": "MiniSearch", "url": "https://github.com/lucaong/minisearch", "package": "minisearch" },
-  "luxon": { "name": "Luxon", "url": "https://moment.github.io/luxon/", "package": "luxon" },
-  "dayjs": { "name": "Day.js", "url": "https://day.js.org/", "package": "dayjs" },
-  "temporal": { "name": "Temporal", "url": "https://tc39.es/proposal-temporal/docs/" },
-  "eslint": { "name": "ESLint", "url": "https://eslint.org/", "package": "eslint" },
-  "typescript-eslint": { "name": "typescript-eslint", "url": "https://typescript-eslint.io/", "package": "@typescript-eslint/eslint-plugin" },
-  "node-fetch": { "name": "node-fetch", "url": "https://github.com/node-fetch/node-fetch", "package": "node-fetch" },
-  "got": { "name": "Got", "url": "https://github.com/sindresorhus/got", "package": "got" },
-  "axios": { "name": "Axios", "url": "https://axios-http.com/", "package": "axios" },
-  "superagent": { "name": "SuperAgent", "url": "https://github.com/ladjs/superagent", "package": "superagent" },
-  "needle": { "name": "Needle", "url": "https://github.com/tomas/needle", "package": "needle" },
-  "dart-sass": { "name": "Dart Sass", "url": "https://sass-lang.com/dart-sass", "package": "sass" },
-  "yarn": { "name": "Yarn", "url": "https://yarnpkg.com/", "package": "yarn" },
-  "cypress": { "name": "Cypress", "url": "https://www.cypress.io/", "package": "cypress" },
-  "playwright": { "name": "Playwright", "url": "https://playwright.dev/", "package": "@playwright/test" },
-  "puppeteer": { "name": "Puppeteer", "url": "https://pptr.dev/", "package": "puppeteer" },
-  "selenium": { "name": "selenium-webdriver", "url": "https://www.selenium.dev/", "package": "selenium-webdriver" },
-  "testcafe": { "name": "TestCafe", "url": "https://testcafe.io/", "package": "testcafe" },
-  "webdriverio": { "name": "WebdriverIO", "url": "https://webdriver.io/", "package": "webdriverio" },
-  "decap": { "name": "Decap CMS", "url": "https://decapcms.org/", "package": "decap-cms" },
-  "angular": { "name": "Angular", "url": "https://angular.io/", "package": "@angular/core" }
+  "items": [
+    {
+      "id": "vite",
+      "name": "Vite",
+      "url": "https://vitejs.dev/",
+      "package": "vite"
+    },
+    {
+      "id": "esbuild",
+      "name": "esbuild",
+      "url": "https://esbuild.github.io/",
+      "package": "esbuild"
+    },
+    {
+      "id": "parcel",
+      "name": "Parcel",
+      "url": "https://parceljs.org/",
+      "package": "parcel"
+    },
+    {
+      "id": "webpack",
+      "name": "webpack",
+      "url": "https://webpack.js.org/",
+      "package": "webpack"
+    },
+    {
+      "id": "sveltekit",
+      "name": "SvelteKit",
+      "url": "https://kit.svelte.dev/",
+      "package": "@sveltejs/kit"
+    },
+    {
+      "id": "unocss",
+      "name": "UnoCSS",
+      "url": "https://github.com/unocss/unocss",
+      "package": "unocss"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "url": "https://tailwindcss.com/",
+      "package": "tailwindcss"
+    },
+    {
+      "id": "pagefind",
+      "name": "Pagefind",
+      "url": "https://pagefind.app/",
+      "package": "pagefind"
+    },
+    {
+      "id": "tinysearch",
+      "name": "Tinysearch",
+      "url": "https://github.com/tinysearch/tinysearch"
+    },
+    {
+      "id": "lunr",
+      "name": "Lunr",
+      "url": "https://lunrjs.com/",
+      "package": "lunr"
+    },
+    {
+      "id": "fuse",
+      "name": "Fuse.js",
+      "url": "https://fusejs.io/",
+      "package": "fuse.js"
+    },
+    {
+      "id": "minisearch",
+      "name": "MiniSearch",
+      "url": "https://github.com/lucaong/minisearch",
+      "package": "minisearch"
+    },
+    {
+      "id": "luxon",
+      "name": "Luxon",
+      "url": "https://moment.github.io/luxon/",
+      "package": "luxon"
+    },
+    {
+      "id": "dayjs",
+      "name": "Day.js",
+      "url": "https://day.js.org/",
+      "package": "dayjs"
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "url": "https://tc39.es/proposal-temporal/docs/"
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "url": "https://eslint.org/",
+      "package": "eslint"
+    },
+    {
+      "id": "typescript-eslint",
+      "name": "typescript-eslint",
+      "url": "https://typescript-eslint.io/",
+      "package": "@typescript-eslint/eslint-plugin"
+    },
+    {
+      "id": "node-fetch",
+      "name": "node-fetch",
+      "url": "https://github.com/node-fetch/node-fetch",
+      "package": "node-fetch"
+    },
+    {
+      "id": "got",
+      "name": "Got",
+      "url": "https://github.com/sindresorhus/got",
+      "package": "got"
+    },
+    {
+      "id": "axios",
+      "name": "Axios",
+      "url": "https://axios-http.com/",
+      "package": "axios"
+    },
+    {
+      "id": "superagent",
+      "name": "SuperAgent",
+      "url": "https://github.com/ladjs/superagent",
+      "package": "superagent"
+    },
+    {
+      "id": "needle",
+      "name": "Needle",
+      "url": "https://github.com/tomas/needle",
+      "package": "needle"
+    },
+    {
+      "id": "dart-sass",
+      "name": "Dart Sass",
+      "url": "https://sass-lang.com/dart-sass",
+      "package": "sass"
+    },
+    {
+      "id": "yarn",
+      "name": "Yarn",
+      "url": "https://yarnpkg.com/",
+      "package": "yarn"
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "url": "https://www.cypress.io/",
+      "package": "cypress"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "url": "https://playwright.dev/",
+      "package": "@playwright/test"
+    },
+    {
+      "id": "puppeteer",
+      "name": "Puppeteer",
+      "url": "https://pptr.dev/",
+      "package": "puppeteer"
+    },
+    {
+      "id": "selenium",
+      "name": "selenium-webdriver",
+      "url": "https://www.selenium.dev/",
+      "package": "selenium-webdriver"
+    },
+    {
+      "id": "testcafe",
+      "name": "TestCafe",
+      "url": "https://testcafe.io/",
+      "package": "testcafe"
+    },
+    {
+      "id": "webdriverio",
+      "name": "WebdriverIO",
+      "url": "https://webdriver.io/",
+      "package": "webdriverio"
+    },
+    {
+      "id": "decap",
+      "name": "Decap CMS",
+      "url": "https://decapcms.org/",
+      "package": "decap-cms"
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "url": "https://angular.io/",
+      "package": "@angular/core"
+    },
+    {
+      "id": "eslint-plugin-svelte",
+      "name": "eslint-plugin-svelte",
+      "url": "https://github.com/sveltejs/eslint-plugin-svelte",
+      "package": "eslint-plugin-svelte"
+    }
+  ]
 }

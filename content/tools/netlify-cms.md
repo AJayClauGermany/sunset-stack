@@ -1,8 +1,10 @@
 ---
 name: Netlify CMS
 category: Content
+status: Retired
 summary: Git-based content editor for static sites.
 packages: [netlify-cms, netlify-cms-app]
+registry: npm
 firstRelease: "2016-09-21"
 lastRelease: "2022-04-13"
 lastVersion: 2.10.192

@@ -5,7 +5,8 @@ const PAGES = `offline${timestamp}`;
 
 // `shell` is everything the bundler made. `files` is everything in static/,
 // which includes the Snowpack islands and the Stork index, so search works offline.
-const toCache = shell.concat(files);
+// The editor is left out: it is 5 MB, needs the network, and few visitors open it.
+const toCache = shell.concat(files.filter(file => !file.startsWith('/admin/')));
 const cached = new Set(toCache);
 
 self.addEventListener('install', event => {
@@ -45,7 +46,7 @@ self.addEventListener('fetch', event => {
 	if (request.method !== 'GET' || request.headers.has('range')) return;
 
 	const url = new URL(request.url);
-	if (url.origin !== self.location.origin) return;
+	if (url.origin !== self.location.origin || url.pathname.startsWith('/admin')) return;
 
 	if (cached.has(url.pathname)) {
 		event.respondWith(caches.match(request).then(hit => hit || fetch(request)));

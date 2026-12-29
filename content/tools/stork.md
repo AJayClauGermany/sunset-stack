@@ -1,6 +1,7 @@
 ---
 name: Stork
 category: Search
+status: Retired
 summary: Full-text search for static sites, built in Rust and run in the browser as WebAssembly.
 packages: [stork-search]
 registry: crates.io

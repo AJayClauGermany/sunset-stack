@@ -1,8 +1,10 @@
 ---
 name: TSLint
 category: Linting
+status: Retired
 summary: The original linter for TypeScript.
 packages: [tslint, tslint-config-prettier, tslint-react]
+registry: npm
 firstRelease: "2013-07-28"
 lastRelease: "2020-07-31"
 lastVersion: 6.1.3

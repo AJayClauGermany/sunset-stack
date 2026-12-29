@@ -3,7 +3,7 @@
 	import { loadIsland } from '../island.js';
 
 	const description =
-		'Paste a package.json to see which of its packages are retired and what their maintainers suggest instead.';
+		'Paste a package.json to see which of its packages are retired or in maintenance mode, and what their maintainers suggest instead.';
 
 	let target;
 	let state = 'loading';
@@ -34,7 +34,7 @@
 </svelte:head>
 
 <h1 class="text-4xl md:text-5xl font-bold mb-4">Check a project</h1>
-<p class="text-lg max-w-prose mb-8">Paste a package.json to see which packages have been retired, and what their maintainers suggest instead. Nothing is stored.</p>
+<p class="text-lg max-w-prose mb-8">Paste a package.json to see which packages are retired or in maintenance mode, and what their maintainers suggest instead. Nothing is stored.</p>
 
 {#if state === 'loading'}
 	<p class="text-muted">Loading the checker. It needs JavaScript.</p>

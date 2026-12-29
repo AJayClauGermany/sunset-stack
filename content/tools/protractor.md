@@ -1,8 +1,10 @@
 ---
 name: Protractor
 category: Testing
+status: Retired
 summary: End-to-end test runner for Angular and AngularJS, built on WebDriver.
 packages: [protractor]
+registry: npm
 firstRelease: "2013-02-23"
 lastRelease: "2020-05-13"
 lastVersion: 7.0.0

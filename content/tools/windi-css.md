@@ -1,8 +1,10 @@
 ---
 name: Windi CSS
 category: Styling
+status: Retired
 summary: On-demand, Tailwind-compatible utility CSS with variant groups and attributify mode.
 packages: [windicss, svelte-windicss-preprocess, vite-plugin-windicss, rollup-plugin-windicss, windicss-webpack-plugin, nuxt-windicss]
+registry: npm
 firstRelease: "2020-12-29"
 lastRelease: "2022-06-30"
 lastVersion: 3.5.6

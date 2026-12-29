@@ -1,15 +1,16 @@
 <script>
+	import moment from 'moment';
 	import { formatDate } from '../format.js';
 
 	export let tools;
 
-	const time = iso => new Date(iso).getTime();
-	const yearOf = iso => new Date(iso).getUTCFullYear();
+	const time = iso => moment.utc(iso).valueOf();
+	const yearOf = iso => moment.utc(iso).year();
 
 	$: first = Math.min(...tools.map(tool => yearOf(tool.firstRelease)));
 	$: last = Math.max(...tools.flatMap(tool => [yearOf(tool.sunset), yearOf(tool.lastRelease)])) + 1;
-	$: start = Date.UTC(first, 0);
-	$: span = Date.UTC(last, 0) - start;
+	$: start = time(`${first}-01-01`);
+	$: span = time(`${last}-01-01`) - start;
 	$: position = iso => ((time(iso) - start) / span) * 100;
 	$: years = Array.from({ length: last - first }, (_, i) => first + i);
 
@@ -49,7 +50,7 @@
 </figure>
 
 <style>
-	.chart { margin: 0; --label: 9rem; --date: 7rem; }
+	.chart { margin: 0; --label: 11.5rem; --date: 7rem; }
 	.axis { display: grid; grid-template-columns: var(--label) 1fr var(--date); }
 	.scale { grid-column: 2; position: relative; height: 1.75rem; }
 	.scale span { position: absolute; padding-left: 0.35rem; border-left: 1px solid var(--rule); height: 100%; }

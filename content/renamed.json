@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "package": "rollup-plugin-terser",
+      "successor": "@rollup/plugin-terser",
+      "notice": "This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser"
+    },
+    {
+      "package": "babel-eslint",
+      "successor": "@babel/eslint-parser",
+      "notice": "babel-eslint is now @babel/eslint-parser. This package will no longer receive updates."
+    },
+    {
+      "package": "istanbul",
+      "successor": "nyc",
+      "notice": "This module is no longer maintained, try this instead: npm i nyc"
+    },
+    {
+      "package": "popper.js",
+      "successor": "@popperjs/core",
+      "notice": "You can find the new Popper v2 at @popperjs/core, this package is dedicated to the legacy v1"
+    }
+  ]
+}

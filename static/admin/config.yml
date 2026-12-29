@@ -1,0 +1,93 @@
+# On localhost the editor talks to `npm run cms` and writes files straight into
+# content/. Anywhere else it signs in to GitHub, which needs an OAuth service:
+# https://decapcms.org/docs/external-oauth-clients/
+local_backend: true
+
+backend:
+  name: github
+  repo: AJayClauGermany/sunset-stack
+  branch: main
+
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  - name: tools
+    label: Tools
+    label_singular: Tool
+    folder: content/tools
+    create: true
+    slug: "{{name}}"
+    identifier_field: name
+    summary: "{{name}} ({{category}})"
+    preview_path: tools/{{slug}}
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options: [Build tools, Content, Dates, Frameworks, HTTP, Linting, Package managers, Search, Styling, Testing]
+      - { name: status, label: Status, widget: select, options: [Retired, Maintenance mode], default: Retired }
+      - { name: summary, label: Summary, widget: string }
+      - { name: packages, label: Packages, widget: list, hint: "Comma separated. End with /* to match a scope." }
+      - { name: registry, label: Registry, widget: select, options: [npm, crates.io], default: npm }
+      - { name: firstRelease, label: First published, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { name: lastRelease, label: Last release, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { name: lastVersion, label: Last version, widget: string }
+      - { name: sunset, label: Date of notice, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { name: notice, label: Notice, widget: text, hint: "The maintainers' own words, without quotation marks." }
+      - { name: source, label: Link to the notice, widget: string, pattern: ["^https://", "Must start with https://"] }
+      - name: successors
+        label: Successors
+        widget: relation
+        collection: data
+        file: successors
+        multiple: true
+        value_field: "items.*.id"
+        display_fields: ["items.*.name"]
+        search_fields: ["items.*.name"]
+      - { name: body, label: Body, widget: markdown }
+
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: content/guides
+    create: true
+    slug: "{{title}}"
+    preview_path: guides/{{slug}}
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: data
+    label: Lists
+    files:
+      - name: successors
+        label: Successors
+        file: content/successors.json
+        fields:
+          - name: items
+            label: Successors
+            label_singular: Successor
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ["^[a-z0-9-]+$", "Lowercase letters, digits and hyphens"] }
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: URL, widget: string, pattern: ["^https://", "Must start with https://"] }
+              - { name: package, label: npm package, widget: string, required: false }
+      - name: renamed
+        label: Replaced packages
+        file: content/renamed.json
+        fields:
+          - name: items
+            label: Packages
+            label_singular: Package
+            widget: list
+            summary: "{{fields.package}}"
+            fields:
+              - { name: package, label: Package, widget: string }
+              - { name: successor, label: Replacement package, widget: string }
+              - { name: notice, label: Notice, widget: text }

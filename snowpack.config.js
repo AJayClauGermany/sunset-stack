@@ -38,10 +38,12 @@ module.exports = {
 		// Mounted at the real public path instead of using `baseUrl: '/islands/'`.
 		// In --watch mode Snowpack ignores baseUrl inside package files, and the
 		// Svelte runtime then 404s in development only.
-		out: 'static',
+		//
+		// `optimize` minifies every file under `out`, whoever wrote it, so production
+		// must never build into static/. build:islands moves the result there.
+		out: dev ? 'static' : '.snowpack',
 		metaUrlPath: '/islands/_snowpack',
-		// `out` holds hand-written files too. build:islands clears static/islands.
-		clean: false
+		clean: !dev
 	},
 	optimize: dev ? undefined : { minify: true, target: 'es2019' }
 };

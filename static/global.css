@@ -1,1 +1,35 @@
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}:root{--paper: #f1f5f6;--raised: #ffffff;--ink: #12242c;--muted: #4f6873;--rule: #c3d0d5;--ember: #b93c0b;--sun: #f2ad00;color-scheme:light}:root.dark{--paper: #0d1b22;--raised: #142730;--ink: #e3ecef;--muted: #91aab4;--rule: #2a434e;--ember: #ff8c5e;--sun: #ffc845;color-scheme:dark}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55}h1,h2,h3{line-height:1.12}:focus-visible{outline:2px solid var(--ember);outline-offset:2px}::selection{background:var(--sun);color:#12242c}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/plex-mono-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/plex-mono-500.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+	--paper: #f1f5f6;
+	--raised: #ffffff;
+	--ink: #12242c;
+	--muted: #4f6873;
+	--rule: #c3d0d5;
+	--ember: #b93c0b;
+	--sun: #f2ad00;
+	color-scheme: light;
+}
+
+:root.dark {
+	--paper: #0d1b22;
+	--raised: #142730;
+	--ink: #e3ecef;
+	--muted: #91aab4;
+	--rule: #2a434e;
+	--ember: #ff8c5e;
+	--sun: #ffc845;
+	color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Archivo, system-ui, sans-serif; line-height: 1.55; }
+h1, h2, h3 { line-height: 1.12; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+::selection { background: var(--sun); color: #12242c; }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}

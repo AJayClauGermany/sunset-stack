@@ -6,5 +6,6 @@ node_modules/
 /static/islands/
 /static/search.st
 /.stork/
+/.snowpack/
 /test-results/
 /playwright-report/

@@ -40,6 +40,7 @@ Build order matters: Sapper's service worker lists everything in `static/`, so t
 - **Windi and TypeScript.** Svelte runs every markup preprocessor before any script preprocessor. Windi therefore cannot parse a TypeScript component, and unless the file already has a `<style>` tag it drops all utilities silently.
 - **Windi and attributes.** It reads every quoted attribute as attributify, even with `attributify: false`. A `<meta content="...">` can produce stray CSS.
 - **Snowpack and `baseUrl`.** `build --watch` ignores it inside package files, so islands broke in development only. They are mounted at `/islands` instead.
+- **Snowpack `optimize`.** It minifies everything under `buildOptions.out`, not just its own output. Building into `static/` silently rewrote the vendored Stork runtime, so production builds go to `.snowpack/` first.
 - **Stork `fields`.** The documented per-file `fields` table is rejected by the 1.6.0 config parser.
 - **Stork and stdin.** With a config it rejected, `stork build` was seen to hang when stdin was open. The script closes stdin and sets a timeout.
 - **Sapper and `<base>`.** A plain `#main` link points at the home page.

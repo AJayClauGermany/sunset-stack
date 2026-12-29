@@ -15,7 +15,7 @@
     "workbench": "WORKBENCH=1 snowpack dev",
     "build": "run-p build:search build:islands && sapper build",
     "build:search": "node scripts/build-search.js",
-    "build:islands": "rm -rf static/islands && NODE_ENV=production snowpack build",
+    "build:islands": "rm -rf static/islands && NODE_ENV=production snowpack build && mv .snowpack/islands static/",
     "start": "node __sapper__/build",
     "check": "tsc",
     "test": "playwright test"
